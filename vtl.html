@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veracity Technologies (BD.) Ltd. — Technology Solutions Partner</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        dark: { 900: '#0a0a0f', 800: '#12121a', 700: '#1a1a26', 600: '#222232', 500: '#2a2a3e' },
+        tech: { 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+        fluo: { red: '#ef4444', green: '#22c55e' }
+      },
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        display: ['Space Grotesk', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a0f; }
+  ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 3px; }
+  html { scroll-behavior: smooth; }
+  body { background: #0a0a0f; color: #e2e8f0; font-family: 'Inter', sans-serif; }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .glow-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+  }
+
+  .card-hover {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(59,130,246,0.1), 0 20px 40px rgba(0,0,0,0.4);
+    border-color: rgba(59,130,246,0.3);
+  }
+
+  .team-card:hover .team-img {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+  }
+  .team-img {
+    filter: grayscale(30%);
+    transition: all 0.6s ease;
+  }
+
+  .service-icon {
+    transition: all 0.3s ease;
+  }
+  .card-hover:hover .service-icon {
+    background: #3b82f6;
+    color: white;
+  }
+
+  .stat-number {
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  .float-anim { animation: float 6s ease-in-out infinite; }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+  .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .slide-up { animation: slide-up 0.8s ease forwards; }
+
+  .tab-btn.active {
+    background: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+  }
+
+  .toast {
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .toast.show { transform: translateX(0); }
+
+  .mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .mobile-menu.open { max-height: 500px; }
+</style>
+</head>
+<body class="grid-bg">
+
+<!-- Toast Notification -->
+<div id="toast" class="toast fixed top-24 right-6 z-[100] bg-dark-600 border border-tech-500/30 rounded-lg px-5 py-3 flex items-center gap-3 shadow-2xl">
+  <i data-lucide="check-circle" class="w-5 h-5 text-fluo-green"></i>
+  <span id="toast-msg" class="text-sm text-gray-200">Message sent successfully!</span>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: rgba(10,10,15,0.85); backdrop-filter: blur(16px);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 bg-tech-500 rounded-lg flex items-center justify-center group-hover:bg-tech-600 transition-colors">
+          <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="hidden sm:block">
+          <span class="font-display font-bold text-white text-sm tracking-tight">VERACITY</span>
+          <span class="font-display font-light text-tech-400 text-sm tracking-tight ml-1">TECHNOLOGIES (BD).LTD</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-1">
+        <a href="#about" class="nav-link px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-white/5">About</a>
+        <a href="#services" class="nav-link px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-white/5">Services</a>
+        <a href="#team" class="nav-link px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-white/5">Team</a>
+        <a href="#sectors" class="nav-link px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-white/5">Sectors</a>
+        <a href="#contact" class="nav-link px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-white/5">Contact</a>
+      </div>
+
+      <!-- CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden md:inline-flex items-center gap-2 bg-tech-500 hover:bg-tech-600 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors">
+          Get a Quote
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <button id="mobile-toggle" class="md:hidden p-2 text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-colors">
+          <i data-lucide="menu" class="w-5 h-5" id="menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu md:hidden">
+      <div class="py-4 space-y-1 border-t border-white/5">
+        <a href="#about" class="mobile-link block px-4 py-3 text-sm text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors">About</a>
+        <a href="#services" class="mobile-link block px-4 py-3 text-sm text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Services</a>
+        <a href="#team" class="mobile-link block px-4 py-3 text-sm text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Team</a>
+        <a href="#sectors" class="mobile-link block px-4 py-3 text-sm text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Sectors</a>
+        <a href="#contact" class="mobile-link block px-4 py-3 text-sm text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Contact</a>
+        <a href="#contact" class="block mx-4 mt-3 text-center bg-tech-500 hover:bg-tech-600 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+  <div class="glow-line"></div>
+</nav>
+
+<!-- Hero Section -->
+<section id="hero" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+  <!-- Background Decorations -->
+  <div class="absolute top-1/4 -right-32 w-96 h-96 bg-tech-500/5 rounded-full blur-3xl float-anim"></div>
+  <div class="absolute bottom-1/4 -left-32 w-80 h-80 bg-tech-600/5 rounded-full blur-3xl float-anim" style="animation-delay: -3s;"></div>
+  <div class="absolute top-20 left-1/2 w-px h-40 bg-gradient-to-b from-transparent via-tech-500/20 to-transparent pulse-glow"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <!-- Left Content -->
+      <div class="slide-up">
+        <div class="inline-flex items-center gap-2 bg-tech-500/10 border border-tech-500/20 rounded-full px-4 py-1.5 mb-6">
+          <span class="w-2 h-2 bg-tech-400 rounded-full pulse-glow"></span>
+          <span class="text-xs font-medium text-tech-400 tracking-wide uppercase">Since Establishment — Dhaka, Bangladesh</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.05] tracking-tight mb-6">
+          Technology
+          <span class="block bg-gradient-to-r from-tech-400 to-tech-600 bg-clip-text text-transparent">Solutions</span>
+          <span class="block text-gray-500 text-3xl sm:text-4xl lg:text-5xl font-light mt-1">You Can Trust</span>
+        </h1>
+
+        <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-lg mb-8">
+          Veracity Technologies delivers comprehensive IT infrastructure, telecommunications, printing & publishing, and professional repair & maintenance services across Bangladesh.
+        </p>
+
+        <div class="flex flex-wrap gap-4 mb-12">
+          <a href="#services" class="inline-flex items-center gap-2 bg-tech-500 hover:bg-tech-600 text-white font-medium px-7 py-3.5 rounded-lg transition-all hover:shadow-lg hover:shadow-tech-500/20">
+            Explore Services
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 border border-white/10 hover:border-tech-500/30 text-gray-300 hover:text-white font-medium px-7 py-3.5 rounded-lg transition-all hover:bg-white/5">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            Contact Us
+          </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-3 gap-6">
+          <div>
+            <div class="stat-number font-display text-2xl sm:text-3xl font-bold">50+</div>
+            <div class="text-xs text-gray-500 mt-1">Service Categories</div>
+          </div>
+          <div>
+            <div class="stat-number font-display text-2xl sm:text-3xl font-bold">100%</div>
+            <div class="text-xs text-gray-500 mt-1">Client Commitment</div>
+          </div>
+          <div>
+            <div class="stat-number font-display text-2xl sm:text-3xl font-bold">24/7</div>
+            <div class="text-xs text-gray-500 mt-1">Support Available</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual -->
+      <div class="hidden lg:flex justify-center relative">
+        <div class="relative w-full max-w-md">
+          <!-- Decorative Frame -->
+          <div class="absolute -inset-4 border border-tech-500/10 rounded-2xl"></div>
+          <div class="absolute -inset-8 border border-tech-500/5 rounded-3xl"></div>
+
+          <!-- Main Card -->
+          <div class="relative bg-dark-700 border border-white/5 rounded-2xl p-8 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-tech-500/5 rounded-full blur-2xl"></div>
+
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-3 h-3 rounded-full bg-fluo-red/80"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+              <div class="w-3 h-3 rounded-full bg-fluo-green/80"></div>
+              <span class="text-[10px] text-gray-600 ml-2 font-mono">vt-bd-ltd.sys</span>
+            </div>
+
+            <div class="space-y-4 font-mono text-xs">
+              <div class="flex items-center gap-3">
+                <span class="text-tech-400">▶</span>
+                <span class="text-gray-500">Initializing modules...</span>
+                <span class="text-fluo-green ml-auto">OK</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-tech-400">▶</span>
+                <span class="text-gray-500">IT Infrastructure</span>
+                <span class="text-fluo-green ml-auto">ACTIVE</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-tech-400">▶</span>
+                <span class="text-gray-500">Telecom Services</span>
+                <span class="text-fluo-green ml-auto">ACTIVE</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-tech-400">▶</span>
+                <span class="text-gray-500">Printing & Publishing</span>
+                <span class="text-fluo-green ml-auto">ACTIVE</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-tech-400">▶</span>
+                <span class="text-gray-500">Repair & Maintenance</span>
+                <span class="text-fluo-green ml-auto">ACTIVE</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-tech-400">▶</span>
+                <span class="text-gray-500">Education Services</span>
+                <span class="text-fluo-green ml-auto">ACTIVE</span>
+              </div>
+              <div class="border-t border-white/5 pt-4 mt-4 flex items-center gap-3">
+                <span class="text-tech-400">◆</span>
+                <span class="text-white font-medium">All systems operational</span>
+              </div>
+            </div>
+
+            <!-- Progress bars -->
+            <div class="mt-6 space-y-3">
+              <div>
+                <div class="flex justify-between text-[10px] mb-1">
+                  <span class="text-gray-500">Hardware Solutions</span>
+                  <span class="text-tech-400">92%</span>
+                </div>
+                <div class="h-1 bg-dark-900 rounded-full overflow-hidden">
+                  <div class="h-full bg-tech-500 rounded-full" style="width: 92%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] mb-1">
+                  <span class="text-gray-500">Software Services</span>
+                  <span class="text-tech-400">88%</span>
+                </div>
+                <div class="h-1 bg-dark-900 rounded-full overflow-hidden">
+                  <div class="h-full bg-tech-500 rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] mb-1">
+                  <span class="text-gray-500">Client Satisfaction</span>
+                  <span class="text-tech-400">97%</span>
+                </div>
+                <div class="h-1 bg-dark-900 rounded-full overflow-hidden">
+                  <div class="h-full bg-fluo-green rounded-full" style="width: 97%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+    <span class="text-[10px] text-gray-600 tracking-widest uppercase">Scroll</span>
+    <div class="w-5 h-8 border border-white/10 rounded-full flex justify-center pt-1.5">
+      <div class="w-1 h-2 bg-tech-500 rounded-full animate-bounce"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Glow Divider -->
+<div class="glow-line max-w-4xl mx-auto"></div>
+
+<!-- About Section -->
+<section id="about" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <!-- Left -->
+      <div>
+        <div class="inline-flex items-center gap-2 mb-4">
+          <div class="w-8 h-px bg-tech-500"></div>
+          <span class="text-xs font-medium text-tech-400 tracking-widest uppercase">About Us</span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-6 leading-tight">
+          Your Trusted Technology
+          <span class="bg-gradient-to-r from-tech-400 to-tech-600 bg-clip-text text-transparent"> Partner</span>
+        </h2>
+        <p class="text-gray-400 leading-relaxed mb-6">
+          <strong class="text-gray-200">Veracity Technologies (BD.) Ltd.</strong> is a diversified technology company headquartered in Dhaka, Bangladesh. Under the leadership of our Founder & Managing Director <strong class="text-gray-200">Nur-Amin</strong>, we deliver a broad spectrum of technology products and professional services.
+        </p>
+        <p class="text-gray-400 leading-relaxed mb-8">
+          From IT hardware and telecommunications equipment to printing, publishing, repair & maintenance, and education services — we serve as a one-stop technology solution provider for businesses and institutions across Bangladesh.
+        </p>
+
+        <!-- Key Info -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="flex items-start gap-3 bg-dark-700/50 border border-white/5 rounded-lg p-4">
+            <i data-lucide="building-2" class="w-5 h-5 text-tech-400 mt-0.5 flex-shrink-0"></i>
+            <div>
+              <div class="text-sm font-medium text-white">Registered Office</div>
+              <div class="text-xs text-gray-500 mt-0.5">ICT Bhaban, New Elephant Road, Dhaka-1205</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-dark-700/50 border border-white/5 rounded-lg p-4">
+            <i data-lucide="briefcase" class="w-5 h-5 text-tech-400 mt-0.5 flex-shrink-0"></i>
+            <div>
+              <div class="text-sm font-medium text-white">Nature of Business</div>
+              <div class="text-xs text-gray-500 mt-0.5">Multi-sector Technology & Services</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-dark-700/50 border border-white/5 rounded-lg p-4">
+            <i data-lucide="globe" class="w-5 h-5 text-tech-400 mt-0.5 flex-shrink-0"></i>
+            <div>
+              <div class="text-sm font-medium text-white">Country</div>
+              <div class="text-xs text-gray-500 mt-0.5">Bangladesh</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-dark-700/50 border border-white/5 rounded-lg p-4">
+            <i data-lucide="phone" class="w-5 h-5 text-tech-400 mt-0.5 flex-shrink-0"></i>
+            <div>
+              <div class="text-sm font-medium text-white">Phone</div>
+              <div class="text-xs text-gray-500 mt-0.5">+880-17890-30058</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right - Company Details Card -->
+      <div class="bg-dark-700 border border-white/5 rounded-2xl overflow-hidden">
+        <div class="bg-tech-500/10 px-6 py-4 border-b border-white/5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="file-text" class="w-4 h-4 text-tech-400"></i>
+            <span class="text-sm font-medium text-tech-400">Company Profile</span>
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div class="flex justify-between py-3 border-b border-white/5">
+            <span class="text-sm text-gray-500">Company Name</span>
+            <span class="text-sm text-white font-medium text-right max-w-[60%]">Veracity Technologies (BD.) Ltd.</span>
+          </div>
+          <div class="flex justify-between py-3 border-b border-white/5">
+            <span class="text-sm text-gray-500">Managing Director</span>
+            <span class="text-sm text-white font-medium">Nur-Amin</span>
+          </div>
+          <div class="flex justify-between py-3 border-b border-white/5">
+            <span class="text-sm text-gray-500">Address</span>
+            <span class="text-sm text-white font-medium text-right max-w-[60%]">Shop #612-613, Level #06, ICT Bhaban, Suvastu Arcade</span>
+          </div>
+          <div class="flex justify-between py-3 border-b border-white/5">
+            <span class="text-sm text-gray-500">City</span>
+            <span class="text-sm text-white font-medium">New Market, Dhaka</span>
+          </div>
+          <div class="flex justify-between py-3 border-b border-white/5">
+            <span class="text-sm text-gray-500">Post Code</span>
+            <span class="text-sm text-white font-medium">1205</span>
+          </div>
+          <div class="flex justify-between py-3 border-b border-white/5">
+            <span class="text-sm text-gray-500">Thana</span>
+            <span class="text-sm text-white font-medium">Dhaka South City Corp.</span>
+          </div>
+          <div class="flex justify-between py-3 border-b border-white/5">
+            <span class="text-sm text-gray-500">Phone</span>
+            <span class="text-sm text-tech-400 font-medium">+880-17890-30058</span>
+          </div>
+          <div class="flex justify-between py-3 border-b border-white/5">
+            <span class="text-sm text-gray-500">Fax</span>
+            <span class="text-sm text-white font-medium">+880-017890-30058</span>
+          </div>
+          <div class="flex justify-between py-3">
+            <span class="text-sm text-gray-500">Office Type</span>
+            <span class="inline-flex items-center gap-1.5 text-sm text-fluo-green font-medium">
+              <span class="w-2 h-2 bg-fluo-green rounded-full"></span>
+              Corporate / Head Office
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line max-w-4xl mx-auto"></div>
+
+<!-- Services Section -->
+<section id="services" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <!-- Header -->
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 mb-4">
+        <div class="w-8 h-px bg-tech-500"></div>
+        <span class="text-xs font-medium text-tech-400 tracking-widest uppercase">Our Services</span>
+        <div class="w-8 h-px bg-tech-500"></div>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
+        Comprehensive Technology Solutions
+      </h2>
+      <p class="text-gray-400 text-sm leading-relaxed">
+        From hardware procurement to software development, printing to education — we deliver end-to-end solutions tailored to your needs.
+      </p>
+    </div>
+
+    <!-- Service Tabs -->
+    <div class="flex flex-wrap justify-center gap-2 mb-12">
+      <button class="tab-btn active text-xs font-medium px-4 py-2 rounded-full border border-white/10 text-gray-400 transition-all" data-tab="all">All Services</button>
+      <button class="tab-btn text-xs font-medium px-4 py-2 rounded-full border border-white/10 text-gray-400 transition-all" data-tab="it">IT & Computing</button>
+      <button class="tab-btn text-xs font-medium px-4 py-2 rounded-full border border-white/10 text-gray-400 transition-all" data-tab="telecom">Telecom</button>
+      <button class="tab-btn text-xs font-medium px-4 py-2 rounded-full border border-white/10 text-gray-400 transition-all" data-tab="print">Printing</button>
+      <button class="tab-btn text-xs font-medium px-4 py-2 rounded-full border border-white/10 text-gray-400 transition-all" data-tab="repair">Repair & Maint.</button>
+      <button class="tab-btn text-xs font-medium px-4 py-2 rounded-full border border-white/10 text-gray-400 transition-all" data-tab="edu">Education</button>
+    </div>
+
+    <!-- Services Grid -->
+    <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <!-- IT & Computing -->
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="it">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="monitor" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">IT & Computing Hardware</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Office and computing machinery, equipment, supplies, and peripherals procurement.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">PCs</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Servers</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Peripherals</span>
+        </div>
+      </div>
+
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="it">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="code-2" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Software Development</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Custom software development, programming, systems analysis, and technical consultancy.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Custom Dev</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Consultancy</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Support</span>
+        </div>
+      </div>
+
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="it">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="database" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Data & Network Services</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Database services, data processing, computer network services, and backup solutions.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">LAN/WAN</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Database</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Backup</span>
+        </div>
+      </div>
+
+      <!-- Telecom -->
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="telecom">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="radio-tower" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Telecommunications</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Radio, TV, communication, telecommunication equipment and apparatus supply.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Equipment</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Services</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Wireless</span>
+        </div>
+      </div>
+
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="telecom">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="satellite-dish" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Broadcasting & Satellite</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Television & radio transmission, satellite communications, broadcasting equipment.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">TV/Radio</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Satellite</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Fibre-optic</span>
+        </div>
+      </div>
+
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="telecom">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="smartphone" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Mobile & Data</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Mobile telephones, data-transmission equipment, digital transmission apparatus.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Mobile</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Data</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Digital</span>
+        </div>
+      </div>
+
+      <!-- Printing -->
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="print">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="printer" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Printing Services</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Books, stationery, security matter, forms, tickets, calendars, posters, newspapers.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Books</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Security</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Posters</span>
+        </div>
+      </div>
+
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="print">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="book-open" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Publishing</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Printed books, brochures, leaflets, booklets, directories, and subscription services.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Books</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Brochures</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Directories</span>
+        </div>
+      </div>
+
+      <!-- Repair -->
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="repair">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="wrench" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Equipment Repair</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">PC, office equipment, telecom, audio-visual, medical & precision equipment repair.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">PC Repair</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">AV Repair</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Medical</span>
+        </div>
+      </div>
+
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="repair">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="settings" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Installation Services</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Electrical/mechanical equipment, communications, computers & office equipment installation.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Electrical</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Mechanical</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">IT Setup</span>
+        </div>
+      </div>
+
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="repair">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="hard-hat" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Building & Infrastructure</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Building installations, central heating, cooling, escalator & lift maintenance services.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">HVAC</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Lifts</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Building</span>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="edu">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="graduation-cap" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Education Services</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Primary to higher education, technical/vocational, medical, special & adult education.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Primary</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Higher</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Technical</span>
+        </div>
+      </div>
+
+      <!-- Retail -->
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="it">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="shopping-bag" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Retail Trade</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Retail trade of food, beverages, furniture, clothing, construction materials, office items.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Products</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Materials</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Supplies</span>
+        </div>
+      </div>
+
+      <!-- Electronics -->
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="telecom">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="circuit-board" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Electronic Components</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Semiconductors, integrated circuits, printed circuits, capacitors, resistors, modules.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">ICs</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">PCBs</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Modules</span>
+        </div>
+      </div>
+
+      <!-- Postal -->
+      <div class="service-card card-hover bg-dark-700 border border-white/5 rounded-xl p-6" data-category="it">
+        <div class="service-icon w-12 h-12 bg-tech-500/10 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="mail" class="w-6 h-6 text-tech-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-lg mb-2">Postal & Courier</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">Post and courier services, postal services for documents and parcels.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Postal</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Courier</span>
+          <span class="text-[10px] px-2 py-0.5 bg-white/5 text-gray-400 rounded">Delivery</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-line max-w-4xl mx-auto"></div>
+
+<!-- Team Section -->
+<section id="team" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <!-- Header -->
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 mb-4">
+        <div class="w-8 h-px bg-tech-500"></div>
+        <span class="text-xs font-medium text-tech-400 tracking-widest uppercase">Leadership</span>
+        <div class="w-8 h-px bg-tech-500"></div>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Our Leadership Team</h2>
+      <p class="text-gray-400 text-sm leading-relaxed">Experienced professionals driving innovation and excellence across all service verticals.</p>
+    </div>
+
+    <!-- Team Cards -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+
+      <!-- Nur Amin - Founder & MD -->
+      <div class="team-card card-hover bg-dark-700 border border-white/5 rounded-2xl overflow-hidden group">
+        <div class="relative h-72 overflow-hidden">
+          <img src="https://z-cdn-media.chatglm.cn/files/5a389571-aeae-48c4-9c4c-d25c91d21575.jpg?auth_key=1876295137-3d5273a6ac4e45cd9c78f4ff2b66137f-0-7753db17201993998db12748ff959828" alt="Nur Amin - Founder & Managing Director" class="team-img w-full h-full object-cover object-top">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-700 via-transparent to-transparent"></div>
+          <div class="absolute top-4 right-4 bg-tech-500/90 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Founder</div>
+        </div>
+        <div class="p-6 -mt-6 relative">
+          <h3 class="font-display text-xl font-bold text-white">Nur-Amin</h3>
+          <p class="text-tech-400 text-sm font-medium mt-1">Founder & Managing Director</p>
+          <p class="text-gray-500 text-xs mt-3 leading-relaxed">Visionary leader steering the company's multi-sector technology operations and strategic growth across Bangladesh.</p>
+          <div class="glow-line mt-4 mb-4 opacity-30"></div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="crown" class="w-3.5 h-3.5 text-yellow-500"></i>
+            <span class="text-[11px] text-gray-500">Chief Executive</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nazmul Haq - Chairman -->
+      <div class="team-card card-hover bg-dark-700 border border-white/5 rounded-2xl overflow-hidden group">
+        <div class="relative h-72 overflow-hidden">
+          <img src="https://z-cdn-media.chatglm.cn/files/1cc59cfc-f389-45c3-a4f7-4b5bc008b5a3.jpg?auth_key=1876295137-5418a4ceab25410cbe2faebe265f83dc-0-ff5c3a380a6708ccb908a781d1cc78ed" alt="Nazmul Haq - Chairman" class="team-img w-full h-full object-cover object-top">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-700 via-transparent to-transparent"></div>
+          <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-sm text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Chairman</div>
+        </div>
+        <div class="p-6 -mt-6 relative">
+          <h3 class="font-display text-xl font-bold text-white">Nazmul Haq</h3>
+          <p class="text-tech-400 text-sm font-medium mt-1">Chairman</p>
+          <p class="text-gray-500 text-xs mt-3 leading-relaxed">Providing strategic guidance and governance oversight to ensure sustainable business development and corporate excellence.</p>
+          <div class="glow-line mt-4 mb-4 opacity-30"></div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield" class="w-3.5 h-3.5 text-tech-400"></i>
+            <span class="text-[11px] text-gray-500">Board Governance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saimun Rifat - CTO -->
+      <div class="team-card card-hover bg-dark-700 border border-white/5 rounded-2xl overflow-hidden group sm:col-span-2 lg:col-span-1">
+        <div class="relative h-72 overflow-hidden">
+          <img src="https://z-cdn-media.chatglm.cn/files/3111f318-bacb-4ef9-a90c-92ac0ced006e.jpg?auth_key=1876295137-2ea8636c93434faa84c03b795e8d8d3a-0-bec2dcbe916f51870429ab16d54709e7" alt="Saimun Rifat - CTO" class="team-img w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-700 via-transparent to-transparent"></div>
+          <div class="absolute top-4 right-4 bg-tech-500/90 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">CTO</div>
+        </div>
+        <div class="p-6 -mt-6 relative">
+          <h3 class="font-display text-xl font-bold text-white">Saimun Rifat</h3>
+          <p class="text-tech-400 text-sm font-medium mt-1">Chief Technology Officer</p>
+          <p class="text-gray-500 text-xs mt-3 leading-relaxed">Leading technology strategy, innovation initiatives, and overseeing all technical operations and digital transformation.</p>
+          <div class="glow-line mt-4 mb-4 opacity-30"></div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="cpu" class="w-3.5 h-3.5 text-tech-400"></i>
+            <span class="text-[11px] text-gray-500">Technology Leadership</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-line max-w-4xl mx-auto"></div>
+
+<!-- Sectors / Business Scope Section -->
+<section id="sectors" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 mb-4">
+        <div class="w-8 h-px bg-tech-500"></div>
+        <span class="text-xs font-medium text-tech-400 tracking-widest uppercase">Business Scope</span>
+        <div class="w-8 h-px bg-tech-500"></div>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Sectors We Serve</h2>
+      <p class="text-gray-400 text-sm leading-relaxed">A categorized overview of our complete business capabilities and industry coverage.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+
+      <!-- Sector 1 -->
+      <div class="bg-dark-700 border border-white/5 rounded-xl p-6 card-hover">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-tech-500/10 rounded-lg flex items-center justify-center">
+            <i data-lucide="cpu" class="w-5 h-5 text-tech-400"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-semibold text-white">Hardware & Electronics</h3>
+            <span class="text-[10px] text-gray-500">12+ Product Lines</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs text-gray-400">
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Electronic Equipment</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Semiconductors</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Printed Circuits</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Integrated Circuits</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Capacitors & Resistors</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Electronic Modules</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Microphones & Speakers</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>TV Cameras</span>
+        </div>
+      </div>
+
+      <!-- Sector 2 -->
+      <div class="bg-dark-700 border border-white/5 rounded-xl p-6 card-hover">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-tech-500/10 rounded-lg flex items-center justify-center">
+            <i data-lucide="wifi" class="w-5 h-5 text-tech-400"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-semibold text-white">Networks & Telecom</h3>
+            <span class="text-[10px] text-gray-500">15+ Service Types</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs text-gray-400">
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>LAN / WAN</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Wireless Systems</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Fibre-optic</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Satellite Comm.</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Switchboards</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Intercom</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Telemetry</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Telecom Cables</span>
+        </div>
+      </div>
+
+      <!-- Sector 3 -->
+      <div class="bg-dark-700 border border-white/5 rounded-xl p-6 card-hover">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-tech-500/10 rounded-lg flex items-center justify-center">
+            <i data-lucide="wrench" class="w-5 h-5 text-tech-400"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-semibold text-white">Repair & Maintenance</h3>
+            <span class="text-[10px] text-gray-500">20+ Service Categories</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs text-gray-400">
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>PC & Office Equip.</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Telecom Equip.</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>AV Equipment</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Medical Equip.</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Machinery</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Building Install.</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Escalators & Lifts</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Vehicles</span>
+        </div>
+      </div>
+
+      <!-- Sector 4 -->
+      <div class="bg-dark-700 border border-white/5 rounded-xl p-6 card-hover">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-tech-500/10 rounded-lg flex items-center justify-center">
+            <i data-lucide="book-copy" class="w-5 h-5 text-tech-400"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-semibold text-white">Printing & Publishing</h3>
+            <span class="text-[10px] text-gray-500">10+ Service Types</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs text-gray-400">
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Book Printing</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Security Printing</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Newspaper</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Posters</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Bookbinding</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Composition</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Publishing</span>
+          <span class="flex items-center gap-1.5"><span class="w-1 h-1 bg-tech-400 rounded-full"></span>Subscriptions</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-line max-w-4xl mx-auto"></div>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 mb-4">
+        <div class="w-8 h-px bg-tech-500"></div>
+        <span class="text-xs font-medium text-tech-400 tracking-widest uppercase">Contact</span>
+        <div class="w-8 h-px bg-tech-500"></div>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Get In Touch</h2>
+      <p class="text-gray-400 text-sm leading-relaxed">Have a project in mind? Reach out and let's discuss how Veracity Technologies can help.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-8">
+      <!-- Contact Info -->
+      <div class="lg:col-span-2 space-y-5">
+        <div class="bg-dark-700 border border-white/5 rounded-xl p-6 card-hover">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-tech-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5 text-tech-400"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-white mb-1">Corporate Office</h4>
+              <p class="text-xs text-gray-400 leading-relaxed">Shop #612-613, Level #06<br>ICT Bhaban, Suvastu Arcade<br>New Elephant Road, Dhaka-1205<br>Bangladesh</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-dark-700 border border-white/5 rounded-xl p-6 card-hover">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-tech-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+              <i data-lucide="phone" class="w-5 h-5 text-tech-400"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-white mb-1">Phone</h4>
+              <p class="text-xs text-gray-400">+880-17890-30058</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-dark-700 border border-white/5 rounded-xl p-6 card-hover">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-tech-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+              <i data-lucide="printer" class="w-5 h-5 text-tech-400"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-white mb-1">Fax</h4>
+              <p class="text-xs text-gray-400">+880-017890-30058</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-dark-700 border border-white/5 rounded-xl p-6 card-hover">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-tech-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+              <i data-lucide="clock" class="w-5 h-5 text-tech-400"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-white mb-1">Business Hours</h4>
+              <p class="text-xs text-gray-400">Sat–Thu: 9:00 AM – 6:00 PM<br>Friday: Closed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="lg:col-span-3">
+        <form id="contact-form" class="bg-dark-700 border border-white/5 rounded-2xl p-6 md:p-8">
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-xs font-medium text-gray-400 mb-2">Full Name *</label>
+              <input type="text" required placeholder="Your name" class="w-full bg-dark-900 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-tech-500/50 transition-colors">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-400 mb-2">Email *</label>
+              <input type="email" required placeholder="your@email.com" class="w-full bg-dark-900 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-tech-500/50 transition-colors">
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-xs font-medium text-gray-400 mb-2">Phone</label>
+              <input type="tel" placeholder="+880-XXXXXXXXXX" class="w-full bg-dark-900 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-tech-500/50 transition-colors">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-400 mb-2">Service Interest *</label>
+              <select required class="w-full bg-dark-900 border border-white/5 rounded-lg px-4 py-3 text-sm text-gray-400 focus:outline-none focus:border-tech-500/50 transition-colors appearance-none cursor-pointer">
+                <option value="">Select a service</option>
+                <option>IT & Computing Hardware</option>
+                <option>Software Development</option>
+                <option>Telecommunications</option>
+                <option>Printing & Publishing</option>
+                <option>Repair & Maintenance</option>
+                <option>Installation Services</option>
+                <option>Education Services</option>
+                <option>Retail Trade</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-6">
+            <label class="block text-xs font-medium text-gray-400 mb-2">Message *</label>
+            <textarea required rows="5" placeholder="Tell us about your requirements..." class="w-full bg-dark-900 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-tech-500/50 transition-colors resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-tech-500 hover:bg-tech-600 text-white font-medium px-8 py-3.5 rounded-lg transition-all hover:shadow-lg hover:shadow-tech-500/20">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line max-w-4xl mx-auto"></div>
+
+<!-- Footer -->
+<footer class="py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <!-- Col 1: Brand -->
+      <div class="lg:col-span-1">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 bg-tech-500 rounded-lg flex items-center justify-center">
+            <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <span class="font-display font-bold text-white text-sm">VERACITY</span>
+            <span class="font-display font-light text-tech-400 text-sm ml-1">TECH</span>
+          </div>
+        </div>
+        <p class="text-xs text-gray-500 leading-relaxed mb-4">Veracity Technologies (BD.) Ltd. — Your comprehensive technology solutions partner in Bangladesh.</p>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 bg-fluo-green rounded-full"></span>
+          <span class="text-[10px] text-gray-500">Operational</span>
+        </div>
+      </div>
+
+      <!-- Col 2: Quick Links -->
+      <div>
+        <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Company</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#about" class="text-xs text-gray-500 hover:text-tech-400 transition-colors">About Us</a></li>
+          <li><a href="#team" class="text-xs text-gray-500 hover:text-tech-400 transition-colors">Leadership</a></li>
+          <li><a href="#services" class="text-xs text-gray-500 hover:text-tech-400 transition-colors">Services</a></li>
+          <li><a href="#sectors" class="text-xs text-gray-500 hover:text-tech-400 transition-colors">Business Sectors</a></li>
+          <li><a href="#contact" class="text-xs text-gray-500 hover:text-tech-400 transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Services -->
+      <div>
+        <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Key Services</h4>
+        <ul class="space-y-2.5">
+          <li><span class="text-xs text-gray-500">IT Hardware Solutions</span></li>
+          <li><span class="text-xs text-gray-500">Software Development</span></li>
+          <li><span class="text-xs text-gray-500">Telecommunications</span></li>
+          <li><span class="text-xs text-gray-500">Printing & Publishing</span></li>
+          <li><span class="text-xs text-gray-500">Repair & Maintenance</span></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Contact -->
+      <div>
+        <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Contact</h4>
+        <div class="space-y-3">
+          <div class="flex items-start gap-2">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gray-600 mt-0.5 flex-shrink-0"></i>
+            <span class="text-xs text-gray-500">ICT Bhaban, New Elephant Road, Dhaka-1205</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-gray-600 flex-shrink-0"></i>
+            <span class="text-xs text-gray-500">+880-17890-30058</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-gray-600 flex-shrink-0"></i>
+            <span class="text-xs text-gray-500">Dhaka South City Corporation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-[11px] text-gray-600">
+        © 2025 Veracity Technologies (BD.) Ltd. All rights reserved.
+      </p>
+      <div class="flex items-center gap-1 text-[11px] text-gray-600">
+        <span>Registered in</span>
+        <span class="text-tech-400 font-medium">Bangladesh</span>
+        <span>•</span>
+        <span>Post Code 1205</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-to-top" class="fixed bottom-6 right-6 z-50 w-10 h-10 bg-dark-600 border border-white/10 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:border-tech-500/30 transition-all opacity-0 pointer-events-none" style="transition: opacity 0.3s, border-color 0.3s, color 0.3s;">
+  <i data-lucide="chevron-up" class="w-5 h-5"></i>
+</button>
+
+<script>
+  // Initialize Lucide Icons
+  lucide.createIcons();
+
+  // Mobile Menu Toggle
+  const mobileToggle = document.getElementById('mobile-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  let menuOpen = false;
+
+  mobileToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // Service Tab Filtering
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const serviceCards = document.querySelectorAll('.service-card');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const tab = btn.dataset.tab;
+      serviceCards.forEach(card => {
+        if (tab === 'all' || card.dataset.category === tab) {
+          card.style.display = '';
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(10px)';
+          requestAnimationFrame(() => {
+            card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          });
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Contact Form
+  const contactForm = document.getElementById('contact-form');
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toast-msg');
+
+  function showToast(message, type = 'success') {
+    toastMsg.textContent = message;
+    const icon = toast.querySelector('[data-lucide]');
+    if (type === 'success') {
+      icon.style.color = '#22c55e';
+    } else {
+      icon.style.color = '#ef4444';
+    }
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    showToast('Message sent successfully! We will get back to you soon.');
+    contactForm.reset();
+  });
+
+  // Back to Top
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) {
+      backToTop.style.opacity = '1';
+      backToTop.style.pointerEvents = 'auto';
+    } else {
+      backToTop.style.opacity = '0';
+      backToTop.style.pointerEvents = 'none';
+    }
+  });
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      navbar.style.borderBottom = '1px solid rgba(59,130,246,0.1)';
+    } else {
+      navbar.style.borderBottom = 'none';
+    }
+  });
+
+  // Scroll reveal for sections
+  const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('section:not(#hero)').forEach(section => {
+    section.style.opacity = '0';
+    section.style.transform = 'translateY(20px)';
+    section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    observer.observe(section);
+  });
+</script>
+
+</body>
+</html>
